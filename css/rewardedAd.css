@@ -1,0 +1,15 @@
+/**
+ * GlamCall - Rewarded Ad Styles
+ * Using Google's default UI - minimal styles needed
+ */
+
+/* Ad container */
+#rewarded-ad-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99997;
+    pointer-events: none;
+}
