@@ -18,7 +18,7 @@ if (isLocalTest) {
     adSlot1 = "/6355419/Travel/Europe/France/Paris";  // Paris branch (supports 300x250)
     adSlot2 = "/6355419/Travel/Europe/France";        // France branch (supports 300x250)
     adSlot3 = "/6355419/Travel/Europe";               // Europe branch (supports 300x250)
-    interstitialAdSlot = "/6355419/Travel/Europe/France/Paris";
+    interstitialAdSlot = "/6355419/Travel/Europe/Italy";
     anchorAdSlot = "/6355419/Travel";
     rewardedAdSlot = "/22601054/gift-cards";
 } else {
