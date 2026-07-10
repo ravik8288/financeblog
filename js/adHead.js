@@ -83,8 +83,8 @@ googletag.cmd.push(() => {
         console.log("GlamCall Ads: Rewarded slot defined");
     }
 
-    // Set page URL for mintogames.com
-    googletag.pubads().set('page_url', 'https://mintogames.com/');
+    // Set page URL for parivahanindia.com
+    googletag.pubads().set('page_url', 'https://parivahanindia.com/');
 
     // Enable SRA and services
     googletag.pubads().enableSingleRequest();
