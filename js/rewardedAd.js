@@ -14,6 +14,12 @@ window.showRewardedAd = function(callback) {
     if (overlay) {
         overlay.style.display = "flex";
         console.log("GlamCall Ads: Displayed rewarded ad overlay modal container");
+        
+        // Reset the loading title back to default
+        const titleEl = document.querySelector("#rewarded-ad-overlay .rewarded-title");
+        if (titleEl) {
+            titleEl.textContent = "Loading Ad...";
+        }
     }
 
     // Trigger display/rendering of the ad slot inside the modal div
@@ -98,6 +104,31 @@ window.showRewardedAd = function(callback) {
 
 // Global listener for GPT rewarded events (safeguard in case out-of-page settings are used)
 googletag.cmd.push(() => {
+    // Listener to update the modal title when the ad finishes loading/rendering
+    googletag.pubads().addEventListener("slotRenderEnded", (event) => {
+        if (event.slot.getSlotElementId() === "div-gpt-ad-1782806472842-0") {
+            const titleEl = document.querySelector("#rewarded-ad-overlay .rewarded-title");
+            if (titleEl) {
+                if (event.isEmpty) {
+                    titleEl.textContent = "No ad available at this moment.";
+                    console.log("GlamCall Ads: Rewarded ad slot returned empty");
+                    
+                    // Enable the close button immediately if the ad slot did not fill
+                    const closeBtn = document.getElementById("rewarded-ad-close-btn");
+                    if (closeBtn) {
+                        closeBtn.disabled = false;
+                        closeBtn.style.background = "#2563eb";
+                        closeBtn.style.cursor = "pointer";
+                        closeBtn.textContent = "Continue to Destination";
+                    }
+                } else {
+                    titleEl.textContent = "Ad Loaded Successfully!";
+                    console.log("GlamCall Ads: Rewarded ad slot rendered successfully");
+                }
+            }
+        }
+    });
+
     googletag.pubads().addEventListener("rewardedSlotClosed", (event) => {
         console.log("GlamCall Ads: GPT Rewarded ad closed event fired");
         const overlay = document.getElementById("rewarded-ad-overlay");
