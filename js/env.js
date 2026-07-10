@@ -1,7 +1,8 @@
-// Environment detection: Check if running locally for development/testing
+// Environment detection: Check if running locally or on test environments
 const isLocalTest = window.location.hostname === "localhost" || 
                      window.location.hostname === "127.0.0.1" || 
                      window.location.hostname === "" ||
+                     window.location.hostname.includes("github.io") ||
                      window.location.protocol === "file:";
 
 // Declare ad unit path variables
