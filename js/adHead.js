@@ -1,6 +1,6 @@
 /**
  * GlamCall - Ad Head Configuration
- * Includes: Banner, Native, Interstitial, and Anchor Ads
+ * Configured for JBM_parivahanindia.com ad tags (Standard Display Slots)
  */
 
 console.log("GlamCall Ads: adHead.js script loaded");
@@ -12,18 +12,16 @@ let bannerSlot2;
 let bannerSlot3;
 let interstitialSlot;
 let anchorSlot;
-let nativeSlotTop;
-let nativeSlotBottom;
+let rewardedSlot;
 
 // Function to manually show interstitial ad
 window.showInterstitialAd = function(callback) {
-    console.log("GlamCall Ads: Manual interstitial requested");
+    console.log("GlamCall Ads: showInterstitialAd invoked");
     if (interstitialSlot) {
         googletag.cmd.push(function() {
             googletag.display(interstitialSlot);
         });
     }
-    // Store callback for after ad closes
     if (callback) {
         window.interstitialCallback = callback;
     }
@@ -32,7 +30,7 @@ window.showInterstitialAd = function(callback) {
 googletag.cmd.push(() => {
     console.log("GlamCall Ads: Inside googletag.cmd.push definition block");
     
-    // Define Interstitial Ad
+    // Define Interstitial Ad (Out of Page format)
     interstitialSlot = googletag.defineOutOfPageSlot(
         interstitialAdSlot,
         googletag.enums.OutOfPageFormat.INTERSTITIAL
@@ -47,63 +45,42 @@ googletag.cmd.push(() => {
                 },
             },
         });
-        console.log("GlamCall Ads: Interstitial slot defined");
+        console.log("GlamCall Ads: Interstitial Out-Of-Page slot defined");
     }
 
-    // Define Anchor Ad (Bottom Sticky)
-    anchorSlot = googletag.defineOutOfPageSlot(
-        anchorAdSlot,
-        googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
-    );
+    // Define Banner Ad 1 (Top)
+    bannerSlot1 = googletag.defineSlot(adSlot1, [[300, 250], 'fluid', [336, 280]], 'div-gpt-ad-1782805288205-0');
+    if (bannerSlot1) {
+        bannerSlot1.addService(googletag.pubads());
+        console.log("GlamCall Ads: Banner Slot 1 defined");
+    }
 
+    // Define Banner Ad 2 (Middle)
+    bannerSlot2 = googletag.defineSlot(adSlot2, [[300, 250], 'fluid', [336, 280]], 'div-gpt-ad-1782805720228-0');
+    if (bannerSlot2) {
+        bannerSlot2.addService(googletag.pubads());
+        console.log("GlamCall Ads: Banner Slot 2 defined");
+    }
+
+    // Define Banner Ad 3 (Bottom)
+    bannerSlot3 = googletag.defineSlot(adSlot3, [[300, 250], 'fluid', [336, 280]], 'div-gpt-ad-1782806188858-0');
+    if (bannerSlot3) {
+        bannerSlot3.addService(googletag.pubads());
+        console.log("GlamCall Ads: Banner Slot 3 defined");
+    }
+
+    // Define Anchor Ad
+    anchorSlot = googletag.defineSlot(anchorAdSlot, [1, 1], 'div-gpt-ad-1782806380863-0');
     if (anchorSlot) {
         anchorSlot.addService(googletag.pubads());
         console.log("GlamCall Ads: Anchor slot defined");
     }
 
-    // Define Banner Ad 1
-    if (document.getElementById('banner-ad-1')) {
-        bannerSlot1 = googletag.defineSlot(adSlot1, adSize, 'banner-ad-1');
-        if (bannerSlot1) {
-            bannerSlot1.addService(googletag.pubads());
-            console.log("GlamCall Ads: Banner Slot 1 defined");
-        }
-    }
-
-    // Define Banner Ad 2
-    if (document.getElementById('banner-ad-2')) {
-        bannerSlot2 = googletag.defineSlot(adSlot2, adSize, 'banner-ad-2');
-        if (bannerSlot2) {
-            bannerSlot2.addService(googletag.pubads());
-            console.log("GlamCall Ads: Banner Slot 2 defined");
-        }
-    }
-
-    // Define Banner Ad 3
-    if (document.getElementById('banner-ad-3')) {
-        bannerSlot3 = googletag.defineSlot(adSlot3, adSize, 'banner-ad-3');
-        if (bannerSlot3) {
-            bannerSlot3.addService(googletag.pubads());
-            console.log("GlamCall Ads: Banner Slot 3 defined");
-        }
-    }
-
-    // Define Native Ad Top (if container exists)
-    if (document.getElementById('native-ad-top')) {
-        nativeSlotTop = googletag.defineSlot(nativeAdSlotTop, nativeAdSize, 'native-ad-top');
-        if (nativeSlotTop) {
-            nativeSlotTop.addService(googletag.pubads());
-            console.log("GlamCall Ads: Native Top slot defined");
-        }
-    }
-
-    // Define Native Ad Bottom (if container exists)
-    if (document.getElementById('native-ad-bottom')) {
-        nativeSlotBottom = googletag.defineSlot(nativeAdSlotBottom, nativeAdSize, 'native-ad-bottom');
-        if (nativeSlotBottom) {
-            nativeSlotBottom.addService(googletag.pubads());
-            console.log("GlamCall Ads: Native Bottom slot defined");
-        }
+    // Define Rewarded Ad
+    rewardedSlot = googletag.defineSlot(rewardedAdSlot, [[480, 320], [300, 100], [300, 75], [300, 50], [320, 480]], 'div-gpt-ad-1782806472842-0');
+    if (rewardedSlot) {
+        rewardedSlot.addService(googletag.pubads());
+        console.log("GlamCall Ads: Rewarded slot defined");
     }
 
     // Set page URL for mintogames.com

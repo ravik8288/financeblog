@@ -1,40 +1,36 @@
 /**
- * GlamCall - Ad Footer
- * Displays banner and native ads (top and bottom)
+ * GlamCall - Ad Footer Display Trigger
+ * Configured for JBM_parivahanindia.com ad tags
  */
 
 console.log("GlamCall Ads: adFooter.js script loaded");
 
+window.googletag = window.googletag || { cmd: [] };
+
 googletag.cmd.push(() => {
     console.log("GlamCall Ads: Executing googletag.cmd.push in footer");
-    
-    // Display Banner Ad 1
-    if (document.getElementById("banner-ad-1")) {
-        console.log("GlamCall Ads: Calling googletag.display('banner-ad-1')");
-        googletag.display("banner-ad-1");
+
+    // Display Banner Ad 1 (Top)
+    if (document.getElementById('div-gpt-ad-1782805288205-0')) {
+        googletag.display('div-gpt-ad-1782805288205-0');
+        console.log("GlamCall Ads: Banner Slot 1 display called");
     }
 
-    // Display Banner Ad 2
-    if (document.getElementById("banner-ad-2")) {
-        console.log("GlamCall Ads: Calling googletag.display('banner-ad-2')");
-        googletag.display("banner-ad-2");
+    // Display Banner Ad 2 (Middle)
+    if (document.getElementById('div-gpt-ad-1782805720228-0')) {
+        googletag.display('div-gpt-ad-1782805720228-0');
+        console.log("GlamCall Ads: Banner Slot 2 display called");
     }
 
-    // Display Banner Ad 3
-    if (document.getElementById("banner-ad-3")) {
-        console.log("GlamCall Ads: Calling googletag.display('banner-ad-3')");
-        googletag.display("banner-ad-3");
+    // Display Banner Ad 3 (Bottom)
+    if (document.getElementById('div-gpt-ad-1782806188858-0')) {
+        googletag.display('div-gpt-ad-1782806188858-0');
+        console.log("GlamCall Ads: Banner Slot 3 display called");
     }
 
-    // Display native ad top if container exists
-    if (document.getElementById('native-ad-top')) {
-        console.log("GlamCall Ads: Calling googletag.display('native-ad-top')");
-        googletag.display("native-ad-top");
-    }
-
-    // Display native ad bottom if container exists
-    if (document.getElementById('native-ad-bottom')) {
-        console.log("GlamCall Ads: Calling googletag.display('native-ad-bottom')");
-        googletag.display("native-ad-bottom");
+    // Display Anchor Ad (Footer sticky container)
+    if (document.getElementById('div-gpt-ad-1782806380863-0')) {
+        googletag.display('div-gpt-ad-1782806380863-0');
+        console.log("GlamCall Ads: Anchor Slot display called");
     }
 });

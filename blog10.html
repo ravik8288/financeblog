@@ -45,684 +45,7 @@
 }
 </script>
 
-<style>
-	/* ====================================
-RESET
-==================================== */
-
-*,
-*::before,
-*::after{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-font-family:Arial, Helvetica, sans-serif;
-font-size:15px;
-line-height:1.7;
-background:#eef2f7;
-color:#374151;
--webkit-font-smoothing:antialiased;
--moz-osx-font-smoothing:grayscale;
-}
-
-img{
-max-width:100%;
-height:auto;
-display:block;
-}
-
-a{
-text-decoration:none;
-color:#000 !important;
-transition:all .25s ease;
-}
-
-a:hover{
-opacity:.8;
-}
-
-/* ====================================
-CONTAINER
-==================================== */
-
-.container{
-width:100%;
-max-width:1200px;
-margin:auto;
-padding:0 20px;
-}
-
-/* ====================================
-HEADER
-==================================== */
-
-header{
-background:#fff;
-border-bottom:1px solid #e5e7eb;
-position:sticky;
-top:0;
-z-index:100;
-}
-
-.navbar{
-height:64px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.logo{
-font-size:22px;
-font-weight:700;
-color:#111827;
-}
-
-.nav-menu{
-display:flex;
-gap:22px;
-list-style:none;
-}
-
-.nav-menu a{
-font-size:14px;
-font-weight:500;
-color:#4b5563;
-}
-
-/* ====================================
-ARTICLE WRAPPER
-==================================== */
-
-.article-wrapper{
-display:flex;
-justify-content:center;
-padding:30px 0 60px;
-}
-
-.article-card{
-width:100%;
-max-width:760px;
-background:#fff;
-padding:30px;
-border-radius:12px;
-box-shadow:
-0 6px 20px rgba(0,0,0,.04),
-0 2px 6px rgba(0,0,0,.03);
-}
-
-/* ====================================
-FEATURED IMAGE
-==================================== */
-
-.featured-image{
-width:100%;
-border-radius:10px;
-margin-bottom:18px;
-}
-
-/* ====================================
-TITLE
-==================================== */
-
-.article-title{
-font-size:36px;
-font-weight:700;
-line-height:1.2;
-color:#111827;
-margin-bottom:8px;
-letter-spacing:-0.5px;
-}
-
-.article-meta{
-font-size:13px;
-color:#6b7280;
-margin-bottom:18px;
-}
-
-/* ====================================
-TABLE OF CONTENTS
-==================================== */
-
-.toc{
-background:#f8fafc;
-border:1px solid #e5e7eb;
-border-left:4px solid #2563eb;
-padding:14px;
-border-radius:8px;
-margin-bottom:22px;
-}
-
-.toc h3{
-font-size:17px;
-margin-bottom:6px;
-color:#111827;
-}
-
-.toc a{
-display:block;
-font-size:14px;
-padding:3px 0;
-color:#2563eb;
-}
-
-/* ====================================
-CONTENT
-==================================== */
-
-.article-content{
-width:100%;
-}
-
-.article-content h2{
-font-size:26px;
-font-weight:700;
-line-height:1.3;
-margin-top:26px;
-margin-bottom:8px;
-color:#111827;
-}
-
-.article-content h3{
-font-size:20px;
-font-weight:600;
-line-height:1.35;
-margin-top:18px;
-margin-bottom:5px;
-color:#111827;
-}
-
-.article-content h4{
-font-size:17px;
-font-weight:600;
-margin-top:14px;
-margin-bottom:5px;
-color:#111827;
-}
-
-.article-content p{
-font-size:15px;
-line-height:1.7;
-margin-bottom:10px;
-color:#374151;
-}
-
-.article-content ul,
-.article-content ol{
-margin:8px 0 14px 20px;
-}
-
-.article-content li{
-font-size:15px;
-line-height:1.65;
-margin-bottom:3px;
-}
-
-.article-content strong{
-font-weight:700;
-color:#111827;
-}
-
-/* ====================================
-BLOCKQUOTE
-==================================== */
-
-blockquote{
-background:#f8fafc;
-border-left:4px solid #2563eb;
-padding:14px 16px;
-margin:18px 0;
-border-radius:6px;
-font-size:15px;
-line-height:1.7;
-font-style:italic;
-color:#4b5563;
-}
-
-/* ====================================
-TABLES
-==================================== */
-
-table{
-width:100%;
-border-collapse:collapse;
-margin:18px 0;
-}
-
-table th{
-background:#f3f4f6;
-font-weight:600;
-}
-
-table th,
-table td{
-padding:10px;
-border:1px solid #e5e7eb;
-text-align:left;
-font-size:14px;
-}
-
-/* ====================================
-AUTHOR BOX
-==================================== */
-
-.author-box{
-margin-top:25px;
-padding:16px;
-background:#f8fafc;
-border:1px solid #e5e7eb;
-border-radius:8px;
-}
-
-.author-box h4{
-font-size:18px;
-margin-bottom:5px;
-color:#111827;
-}
-
-.author-box p{
-margin:0;
-}
-
-/* ====================================
-POST NAVIGATION
-==================================== */
-
-.post-navigation{
-display:flex;
-justify-content:space-between;
-gap:12px;
-margin-top:22px;
-padding-top:16px;
-border-top:1px solid #e5e7eb;
-}
-
-.post-navigation a{
-font-size:14px;
-font-weight:600;
-}
-
-/* ====================================
-FOOTER
-==================================== */
-
-footer{
-background:#fff;
-border-top:1px solid #e5e7eb;
-padding:24px 18px;
-text-align:center;
-font-size:13px;
-color:#6b7280;
-margin-top:40px;
-}
-
-.footer-content{
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:14px;
-}
-
-.footer-title{
-font-size:14px;
-font-weight:700;
-color:#111827;
-}
-
-.footer-page-links{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:8px;
-max-width:760px;
-margin:auto;
-}
-
-.footer-page-button{
-width:38px;
-height:38px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border:1px solid #d1d5db;
-border-radius:8px;
-background:#f8fafc;
-font-size:14px;
-font-weight:700;
-line-height:1;
-color:#111827 !important;
-}
-
-.footer-page-button:hover,
-.footer-page-button:focus{
-opacity:1;
-background:#2563eb;
-border-color:#2563eb;
-color:#fff !important;
-outline:none;
-}
-
-.footer-copy{
-font-size:13px;
-color:#6b7280;
-}
-
-/* ====================================
-TABLET
-==================================== */
-
-@media(max-width:991px){
-
-.article-card{
-padding:24px;
-}
-
-.article-title{
-font-size:32px;
-}
-
-.article-content h2{
-font-size:24px;
-}
-
-.article-content h3{
-font-size:19px;
-}
-
-}
-
-/* ====================================
-MOBILE
-==================================== */
-
-@media(max-width:767px){
-
-.navbar{
-height:auto;
-padding:14px 0;
-flex-direction:column;
-gap:10px;
-}
-
-.nav-menu{
-gap:10px;
-flex-wrap:wrap;
-justify-content:center;
-}
-
-.article-wrapper{
-padding:15px 10px 40px;
-}
-
-.article-card{
-padding:16px;
-border-radius:10px;
-}
-
-.featured-image{
-margin-bottom:15px;
-}
-
-.article-title{
-font-size:26px;
-line-height:1.25;
-margin-bottom:6px;
-}
-
-.article-meta{
-margin-bottom:15px;
-}
-
-.toc{
-padding:12px;
-margin-bottom:18px;
-}
-
-.toc h3{
-font-size:16px;
-}
-
-.article-content h2{
-font-size:22px;
-margin-top:20px;
-margin-bottom:6px;
-}
-
-.article-content h3{
-font-size:18px;
-margin-top:15px;
-}
-
-.article-content h4{
-font-size:16px;
-}
-
-.article-content p,
-.article-content li{
-font-size:14px;
-margin-bottom:8px;
-}
-
-.article-content ul,
-.article-content ol{
-margin:6px 0 12px 18px;
-}
-
-blockquote{
-padding:12px 14px;
-margin:15px 0;
-}
-
-.author-box{
-padding:14px;
-margin-top:20px;
-}
-
-.post-navigation{
-flex-direction:column;
-}
-
-}
-
-/* ====================================
-SMALL MOBILE
-==================================== */
-
-@media(max-width:480px){
-
-.container{
-padding:0 15px;
-}
-
-.article-card{
-padding:14px;
-}
-
-.article-title{
-font-size:24px;
-}
-
-.article-content h2{
-font-size:20px;
-}
-
-.article-content h3{
-font-size:17px;
-}
-
-.article-content p,
-.article-content li{
-font-size:14px;
-line-height:1.65;
-}
-
-}
-
-
-
-.page-loader{
-position:fixed;
-inset:0;
-display:none;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-gap:16px;
-background:radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, rgba(238, 246, 255, 0.25) 58%, rgba(219, 234, 254, 0.25) 100%);
-backdrop-filter: blur(8px);
-color:#111827;
-z-index:9999;
-font-weight:700;
-font-size:16px;
-text-align:center;
-}
-
-.page-loader.is-active{
-display:flex;
-}
-
-.loader-orbit{
-position:relative;
-width:70px;
-height:70px;
-border:2px solid rgba(37,99,235,.18);
-border-radius:50%;
-animation:loader-orbit 1s linear infinite;
-}
-
-.loader-orbit::before,
-.loader-orbit::after{
-content:"";
-position:absolute;
-border-radius:50%;
-box-shadow:0 0 18px rgba(37,99,235,.45);
-}
-
-.loader-orbit::before{
-width:14px;
-height:14px;
-top:-7px;
-left:28px;
-background:#2563eb;
-}
-
-.loader-orbit::after{
-width:10px;
-height:10px;
-right:2px;
-bottom:5px;
-background:#14b8a6;
-}
-
-.loader-message{
-font-size:17px;
-}
-
-.loader-countdown{
-display:none;
-font-size:34px;
-line-height:1;
-color:#2563eb;
-animation:loader-pulse .8s ease-in-out infinite;
-}
-
-.loader-progress{
-position:relative;
-width:160px;
-height:6px;
-overflow:hidden;
-background:#dbeafe;
-border-radius:999px;
-}
-
-.loader-progress::before{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(90deg, #2563eb, #14b8a6);
-transform-origin:left;
-animation:loader-progress 1s linear forwards;
-}
-
-@keyframes loader-orbit{
-to{
-transform:rotate(360deg);
-}
-}
-
-@keyframes loader-pulse{
-50%{
-transform:scale(1.12);
-}
-}
-
-@keyframes loader-progress{
-from{
-transform:scaleX(1);
-}
-to{
-transform:scaleX(0);
-}
-}
-
-.exit-popup{
-position:fixed;
-inset:0;
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px;
-background:rgba(17,24,39,.72);
-z-index:10000;
-}
-.exit-popup.is-visible{
-display:flex;
-}
-.exit-popup-box{
-width:100%;
-max-width:420px;
-padding:28px 22px;
-border-radius:16px;
-background:linear-gradient(160deg, #ffffff 0%, #fff7ed 48%, #eef6ff 100%);
-box-shadow:0 24px 70px rgba(17,24,39,.28);
-text-align:center;
-animation:exit-popup-in .28s ease-out;
-}
-.exit-popup-icon{
-width:58px;
-height:58px;
-display:flex;
-align-items:center;
-justify-content:center;
-margin:0 auto 14px;
-border-radius:50%;
-background:#ffedd5;
-color:#ea580c;
-font-size:30px;
-animation:exit-popup-bounce 1s ease-in-out infinite;
-}
-.exit-popup h2{font-size:26px;line-height:1.25;color:#111827;margin-bottom:10px;}
-.exit-popup h4{font-size:18px;line-height:1.45;color:#374151;margin-bottom:8px;}
-.exit-popup h6{font-size:15px;line-height:1.45;color:#2563eb;margin-bottom:20px;}
-.exit-popup button{
-width:100%;border:0;border-radius:999px;padding:13px 18px;
-background:#16a34a;color:#fff;font-size:17px;font-weight:700;
-cursor:pointer;box-shadow:0 12px 30px rgba(22,163,74,.28);
-}
-.exit-popup button:hover{opacity:.92;}
-@keyframes exit-popup-in{
-from{opacity:0;transform:translateY(14px) scale(.96);}
-to{opacity:1;transform:translateY(0) scale(1);}
-}
-@keyframes exit-popup-bounce{50%{transform:translateY(-5px);}}
-
-</style>
+<link rel="stylesheet" href="css/style.css" />
 
 <!-- script -->
 
@@ -735,9 +58,10 @@ to{opacity:1;transform:translateY(0) scale(1);}
 
   gtag('config', 'G-1PQB6VP2WV');
 </script>
+<link rel="stylesheet" href="css/rewardedAd.css" />
 <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
-<script src="js/env.js"></script>
-<script src="js/adHead.js"></script>
+<script src="js/env.js?v=3"></script>
+<script src="js/adHead.js?v=3"></script>
 </head>
 <body>
 
@@ -753,16 +77,16 @@ to{opacity:1;transform:translateY(0) scale(1);}
 <!-- script -->
 <!-- b1 -->
 <!-- b1 Ad-->
-<div style="display: flex; justify-content: center; margin: 20px auto; max-width: 1200px; width: 100%;">
-    <div id="banner-ad-1"></div>
+<div class="ad-container">
+    <div id="div-gpt-ad-1782805288205-0"></div>
 </div>
 
 <section class="article-wrapper">
 
 <article class="article-card">
-	<div id="facebook-image" style="display: none">
-	<a href="/blog11.html"><img
-src="/img/10.jpg"
+	<div id="facebook-image" style="display: block">
+	<a href="blog11.html"><img
+src="img/10.jpg"
 alt="Financial Literacy Guide"
 class="featured-image"
 ></a>
@@ -805,8 +129,8 @@ By Mitra Narian | June 8, 2026 | 9 Min Read
 <!-- script -->
 <!-- b2 -->
 <!-- b2 ad-->
-<div style="display: flex; justify-content: center; margin: 20px auto; max-width: 1200px; width: 100%;">
-    <div id="banner-ad-2"></div>
+<div class="ad-container">
+    <div id="div-gpt-ad-1782805720228-0"></div>
 </div>
 
 <h2 id="intro">Introduction</h2>
@@ -930,8 +254,8 @@ By Mitra Narian | June 8, 2026 | 9 Min Read
 <!-- script -->
 <!-- b3 -->
 <!-- b3 ad -->
-<div style="display: flex; justify-content: center; margin: 20px auto; max-width: 1200px; width: 100%;">
-    <div id="banner-ad-3"></div>
+<div class="ad-container">
+    <div id="div-gpt-ad-1782806188858-0"></div>
 </div>
 
 <h2 id="conclusion">Conclusion</h2>
@@ -953,26 +277,26 @@ By Mitra Narian | June 8, 2026 | 9 Min Read
 <div class="container footer-content">
 <p class="footer-title">All Blog Pages</p>
 <nav class="footer-page-links" aria-label="All blog pages">
-<a class="footer-page-button" href="/index.html">1</a>
-<a class="footer-page-button" href="/blog2.html">2</a>
-<a class="footer-page-button" href="/blog3.html">3</a>
-<a class="footer-page-button" href="/blog4.html">4</a>
-<a class="footer-page-button" href="/blog5.html">5</a>
-<a class="footer-page-button" href="/blog6.html">6</a>
-<a class="footer-page-button" href="/blog7.html">7</a>
-<a class="footer-page-button" href="/blog8.html">8</a>
-<a class="footer-page-button" href="/blog9.html">9</a>
-<a class="footer-page-button" href="/blog10.html">10</a>
-<a class="footer-page-button" href="/blog11.html">11</a>
-<a class="footer-page-button" href="/blog12.html">12</a>
-<a class="footer-page-button" href="/blog13.html">13</a>
-<a class="footer-page-button" href="/blog14.html">14</a>
-<a class="footer-page-button" href="/blog15.html">15</a>
-<a class="footer-page-button" href="/blog16.html">16</a>
-<a class="footer-page-button" href="/blog17.html">17</a>
-<a class="footer-page-button" href="/blog18.html">18</a>
-<a class="footer-page-button" href="/blog19.html">19</a>
-<a class="footer-page-button" href="/blog20.html">20</a>
+<a class="footer-page-button" href="index.html">1</a>
+<a class="footer-page-button" href="blog2.html">2</a>
+<a class="footer-page-button" href="blog3.html">3</a>
+<a class="footer-page-button" href="blog4.html">4</a>
+<a class="footer-page-button" href="blog5.html">5</a>
+<a class="footer-page-button" href="blog6.html">6</a>
+<a class="footer-page-button" href="blog7.html">7</a>
+<a class="footer-page-button" href="blog8.html">8</a>
+<a class="footer-page-button" href="blog9.html">9</a>
+<a class="footer-page-button" href="blog10.html">10</a>
+<a class="footer-page-button" href="blog11.html">11</a>
+<a class="footer-page-button" href="blog12.html">12</a>
+<a class="footer-page-button" href="blog13.html">13</a>
+<a class="footer-page-button" href="blog14.html">14</a>
+<a class="footer-page-button" href="blog15.html">15</a>
+<a class="footer-page-button" href="blog16.html">16</a>
+<a class="footer-page-button" href="blog17.html">17</a>
+<a class="footer-page-button" href="blog18.html">18</a>
+<a class="footer-page-button" href="blog19.html">19</a>
+<a class="footer-page-button" href="blog20.html">20</a>
 </nav>
 <p class="footer-copy">&copy; 2026 Your Website. All Rights Reserved.</p>
 </div>
@@ -1030,7 +354,7 @@ behavior:'smooth'
         isFacebookBrowser ||
         sessionStorage.getItem("fb_visitor") === "1";
 
-    if (!isFacebookUser) return;
+    // if (!isFacebookUser) return;
 
     // ── Back-Button Popup (activates only after 5s on page) ──────
     let guardEnabled = false;
@@ -1078,19 +402,26 @@ behavior:'smooth'
                 if (pageLoader.classList.contains("is-active")) return;
 
                 const targetHref = this.href;
-                let secondsLeft = 1;
+                const proceedToRedirect = function() {
+                    let secondsLeft = 1;
+                    if (loaderCountdown) loaderCountdown.textContent = secondsLeft;
+                    pageLoader.classList.add("is-active");
+                    pageLoader.setAttribute("aria-hidden", "false");
 
-                if (loaderCountdown) loaderCountdown.textContent = secondsLeft;
-                pageLoader.classList.add("is-active");
-                pageLoader.setAttribute("aria-hidden", "false");
+                    const countdownTimer = setInterval(() => {
+                        secondsLeft -= 1;
+                        if (loaderCountdown) loaderCountdown.textContent = Math.max(secondsLeft, 0);
+                        if (secondsLeft <= 0) clearInterval(countdownTimer);
+                    }, 1000);
 
-                const countdownTimer = setInterval(() => {
-                    secondsLeft -= 1;
-                    if (loaderCountdown) loaderCountdown.textContent = Math.max(secondsLeft, 0);
-                    if (secondsLeft <= 0) clearInterval(countdownTimer);
-                }, 1000);
+                    setTimeout(() => { window.location.href = targetHref; }, 1000);
+                };
 
-                setTimeout(() => { window.location.href = targetHref; }, 1000);
+                if (typeof window.showRewardedAd === "function") {
+                    window.showRewardedAd(proceedToRedirect);
+                } else {
+                    proceedToRedirect();
+                }
             });
         }
 
@@ -1128,6 +459,18 @@ behavior:'smooth'
 </div>
 </div>
 
-<script src="js/adFooter.js"></script>
+<!-- rewarded ad overlay -->
+<div id="rewarded-ad-overlay">
+    <div class="rewarded-ad-box">
+        <div id="div-gpt-ad-1782806472842-0" style="min-width: 300px; min-height: 50px;"></div>
+    </div>
+    <div class="rewarded-title">Loading Ad...</div>
+</div>
+
+<!-- anchor ad slot -->
+<div id="div-gpt-ad-1782806380863-0" style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 9999; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; justify-content: center; width: 100%; max-width: 728px;"></div>
+
+<script src="js/adFooter.js?v=3"></script>
+<script src="js/rewardedAd.js?v=3"></script>
 </body>
 </html>

@@ -1,51 +1,37 @@
 /**
  * GlamCall - Rewarded Ad System
- * Shows rewarded ad on every page load using Google's default UI
+ * Handles rewarded ad overlay modal and redirection click interception
  */
 
-window.googletag = window.googletag || { cmd: [] };
+console.log("GlamCall Ads: rewardedAd.js script loaded");
 
-let rewardedSlot;
+// Function called on image click to show rewarded ad overlay modal before redirecting
+window.showRewardedAd = function(callback) {
+    console.log("GlamCall Ads: showRewardedAd invoked (triggered from rewardedAd.js)");
+    
+    // Display the custom overlay modal container
+    const overlay = document.getElementById("rewarded-ad-overlay");
+    if (overlay) {
+        overlay.style.display = "flex";
+        console.log("GlamCall Ads: Displayed rewarded ad overlay modal container");
+    }
 
-// Load and show rewarded ad (Google's default UI)
-function loadRewardedAd() {
+    // Trigger display/rendering of the ad slot inside the modal div
+    window.googletag = window.googletag || { cmd: [] };
     googletag.cmd.push(() => {
-        rewardedSlot = googletag.defineOutOfPageSlot(
-            rewardedAdSlot,
-            googletag.enums.OutOfPageFormat.REWARDED
-        );
-
-        if (rewardedSlot) {
-            rewardedSlot.addService(googletag.pubads());
-
-            // Ad is ready to show
-            googletag.pubads().addEventListener("rewardedSlotReady", (event) => {
-                console.log("Rewarded ad ready");
-                event.makeRewardedVisible();
-            });
-
-            // Ad was closed
-            googletag.pubads().addEventListener("rewardedSlotClosed", () => {
-                console.log("Rewarded ad closed");
-                if (rewardedSlot) {
-                    googletag.destroySlots([rewardedSlot]);
-                    rewardedSlot = null;
-                }
-            });
-
-            // Reward granted
-            googletag.pubads().addEventListener("rewardedSlotGranted", (event) => {
-                console.log(`Reward: ${event.payload.amount} ${event.payload.type}`);
-            });
-
-            googletag.enableServices();
-            googletag.display(rewardedSlot);
-        }
+        googletag.display('div-gpt-ad-1782806472842-0');
+        console.log("GlamCall Ads: Rewarded ad slot rendering called in googletag queue");
     });
-}
 
-// Start when DOM is ready
-document.addEventListener('DOMContentLoaded', function() {
-    // Show rewarded ad on every page load after small delay
-    setTimeout(loadRewardedAd, 1000);
-});
+    // Safety timeout: proceed to redirection after 2.5 seconds so the user sees the ad load
+    setTimeout(() => {
+        if (overlay) {
+            overlay.style.display = "none";
+            console.log("GlamCall Ads: Hidden rewarded ad overlay modal");
+        }
+        if (callback) {
+            console.log("GlamCall Ads: Executing redirection callback");
+            callback();
+        }
+    }, 2500);
+};

@@ -1,25 +1,35 @@
-// Ad unit IDs for GlamCall - mintogames.com Configuration (Using public test units for localhost verification)
-const adSlot1 = "/6355419/Travel/Europe/France/Paris";
-const adSlot2 = "/6355419/Travel/Europe/France/Paris";
-const adSlot3 = "/6355419/Travel/Europe/France/Paris";
-const adSlot4 = "/6355419/Travel/Europe/France/Paris";
+// Environment detection: Check if running locally for development/testing
+const isLocalTest = window.location.hostname === "localhost" || 
+                     window.location.hostname === "127.0.0.1" || 
+                     window.location.hostname === "" ||
+                     window.location.protocol === "file:";
 
-// Native Ad Slots (Top and Bottom)
-const nativeAdSlotTop = "/6355419/Travel/Europe/France/Paris";
-const nativeAdSlotBottom = "/6355419/Travel/Europe/France/Paris";
+// Declare ad unit path variables
+let adSlot1;
+let adSlot2;
+let adSlot3;
+let interstitialAdSlot;
+let anchorAdSlot;
+let rewardedAdSlot;
 
-// Interstitial Ad Slot
-const interstitialAdSlot = "/6355419/Travel/Europe/France/Paris";
-
-// Anchor Ad Slot (bottom sticky)
-const anchorAdSlot = "/6355419/Travel/Europe/France/Paris";
-
-// Rewarded Ad Slot
-const rewardedAdSlot = "/6355419/Travel/Europe/France/Paris";
-
-// Ad sizes
-const adSize = [300, 250];
-const nativeAdSize = [300, 250];
+if (isLocalTest) {
+    console.log("GlamCall Ads: Localhost environment detected. Overriding with independent Google test categories.");
+    adSlot1 = "/6355419/Travel/Europe/France/Paris";  // Paris branch (supports 300x250)
+    adSlot2 = "/6355419/Travel/Europe/France";        // France branch (supports 300x250)
+    adSlot3 = "/6355419/Travel/Europe";               // Europe branch (supports 300x250)
+    interstitialAdSlot = "/6355419/Travel/Europe/France/Paris";
+    anchorAdSlot = "/6355419/Travel";
+    rewardedAdSlot = "/22601054/gift-cards";
+} else {
+    console.log("GlamCall Ads: Production environment detected. Loading production ad units.");
+    // Your production Ad Manager ad units (B3 re-uses Banner 2)
+    adSlot1 = "/22846411849,23358456112/JBM_parivahanindia.com_Banner1_new";
+    adSlot2 = "/22846411849,23358456112/JBM_parivahanindia.com_Banner2_new";
+    adSlot3 = "/22846411849,23358456112/JBM_parivahanindia.com_Banner2_new"; // Re-uses Banner 2 for B3 in production
+    interstitialAdSlot = "/22846411849,23358456112/JBM_parivahanindia.com_Inter_new";
+    anchorAdSlot = "/22846411849,23358456112/JBM_parivahanindia.com_Anchor_new";
+    rewardedAdSlot = "/22846411849,23358456112/JBM_parivahanindia.com_Rewarded_new";
+}
 
 // Initialize googletag
 window.googletag = window.googletag || { cmd: [] };
